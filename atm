@@ -1,0 +1,12 @@
+print("\n=== Daily Denomination Report ===")
+for note in notes:
+    total_notes = 0
+    # Inner for loop — checks every customer's usage of this denomination
+    for entry in log:
+        total_notes += entry["used"].get(note, 0)
+    if total_notes > 0:
+        print(f"  {note}-unit notes dispensed today : {total_notes}")
+
+print(f"\nCustomers served : {customers_served}")
+print(f"Total dispensed  : {total_dispensed} units")
+print("ATM session closed. Goodbye!")
